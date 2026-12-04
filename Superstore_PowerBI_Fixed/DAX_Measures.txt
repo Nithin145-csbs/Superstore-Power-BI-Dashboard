@@ -1,0 +1,38 @@
+POWER BI DAX — create each expression separately.
+Rename the imported order-line table Superstore.
+
+NEW TABLE (Modeling > New table)
+Calendar = CALENDAR(DATE(YEAR(MIN(Superstore[Order Date])),1,1),DATE(YEAR(MAX(Superstore[Order Date])),12,31))
+
+NEW COLUMNS (in Calendar)
+Year = YEAR('Calendar'[Date])
+Month = FORMAT('Calendar'[Date], "MMM")
+Month Number = MONTH('Calendar'[Date])
+Year Month = FORMAT('Calendar'[Date], "yyyy-MM")
+
+NEW COLUMNS (in Superstore)
+Discount Band = SWITCH(TRUE(), ISBLANK(Superstore[Discount]), BLANK(), Superstore[Discount] = 0, "0%", Superstore[Discount] <= 0.20, ">0–20%", Superstore[Discount] <= 0.40, ">20–40%", Superstore[Discount] <= 0.60, ">40–60%", ">60%")
+Discount Band Sort = SWITCH(TRUE(), ISBLANK(Superstore[Discount]), BLANK(), Superstore[Discount] = 0, 1, Superstore[Discount] <= 0.20, 2, Superstore[Discount] <= 0.40, 3, Superstore[Discount] <= 0.60, 4, 5)
+
+NEW MEASURES (in Superstore)
+Total Revenue = SUM(Superstore[Sales])
+Total Profit = SUM(Superstore[Profit])
+Profit Margin = DIVIDE([Total Profit], [Total Revenue])
+Total Orders = DISTINCTCOUNT(Superstore[Order ID])
+Total Customers = DISTINCTCOUNT(Superstore[Customer ID])
+Total Quantity = SUM(Superstore[Quantity])
+Order Lines = COUNTROWS(Superstore)
+Average Discount = AVERAGE(Superstore[Discount])
+Average Order Value = DIVIDE([Total Revenue], [Total Orders])
+High Discount Profit = CALCULATE([Total Profit], KEEPFILTERS(Superstore[Discount] > 0.20))
+High Discount Revenue = CALCULATE([Total Revenue], KEEPFILTERS(Superstore[Discount] > 0.20))
+High Discount Margin = DIVIDE([High Discount Profit], [High Discount Revenue])
+High Discount Lines = CALCULATE([Order Lines], KEEPFILTERS(Superstore[Discount] > 0.20))
+Loss Making Lines = CALCULATE([Order Lines], KEEPFILTERS(Superstore[Profit] < 0))
+Loss Line Rate = DIVIDE([Loss Making Lines], [Order Lines])
+Prior Year Revenue = CALCULATE([Total Revenue], SAMEPERIODLASTYEAR('Calendar'[Date]))
+Revenue YoY % = IF(NOT ISBLANK([Prior Year Revenue]), DIVIDE([Total Revenue] - [Prior Year Revenue], [Prior Year Revenue]))
+Average Profit per Line = DIVIDE([Total Profit], [Order Lines])
+
+MODEL SETUP
+Mark Calendar as the date table, using Calendar[Date]. Create 1:* single-direction relationship Calendar[Date] -> Superstore[Order Date]. Sort Calendar[Month] by Calendar[Month Number]. Sort Superstore[Discount Band] by Superstore[Discount Band Sort]. Format currency measures USD; format margin, discount, rate and YoY measures as percentages. Discount is a decimal fraction (0.20 = 20%). Do not multiply by 100 when applying percentage formatting.

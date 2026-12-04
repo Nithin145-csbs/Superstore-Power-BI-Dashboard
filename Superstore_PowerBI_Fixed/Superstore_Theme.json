@@ -1,0 +1,14 @@
+{
+  "name": "Superstore Executive",
+  "dataColors": [
+    "#2563EB",
+    "#0D9488",
+    "#E5A147",
+    "#64748B",
+    "#7C3AED",
+    "#DC2626"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#172B4D",
+  "tableAccent": "#2563EB"
+}

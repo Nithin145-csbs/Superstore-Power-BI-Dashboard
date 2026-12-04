@@ -1,0 +1,573 @@
+{
+  "compatibilityLevel": 1606,
+  "model": {
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"Superstore\",\"Sample_-_Superstore\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      }
+    ],
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "Superstore",
+        "columns": [
+          {
+            "name": "Order ID",
+            "dataType": "string",
+            "lineageTag": "1448c1f2-bb42-4648-8579-fb9e6b04eff5",
+            "sourceColumn": "Order ID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Order Date",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "Short Date",
+            "lineageTag": "fb032812-d046-4bbf-acbb-f239fe0da670",
+            "sourceColumn": "Order Date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Customer ID",
+            "dataType": "string",
+            "lineageTag": "f0059c0d-cf1b-476b-9bc8-e62b215038f3",
+            "sourceColumn": "Customer ID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Segment",
+            "dataType": "string",
+            "lineageTag": "556bdb84-61ef-4b50-aff1-fe2c676860ce",
+            "sourceColumn": "Segment",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Region",
+            "dataType": "string",
+            "lineageTag": "dc95cef5-eda1-44eb-a649-f9a894de15ea",
+            "sourceColumn": "Region",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "State",
+            "dataType": "string",
+            "lineageTag": "7ab2e481-b03a-471d-8b75-e101067125a7",
+            "sourceColumn": "State",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Category",
+            "dataType": "string",
+            "lineageTag": "af8ea22d-46c5-47a4-8eff-e7fac081a145",
+            "sourceColumn": "Category",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Sub-Category",
+            "dataType": "string",
+            "lineageTag": "fef5b470-ee30-4d74-ad33-9ec9f926194f",
+            "sourceColumn": "Sub-Category",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Sales",
+            "dataType": "double",
+            "formatString": "$#,0.00;($#,0.00);$0.00",
+            "lineageTag": "bb01e7e8-70e8-414d-aeed-4ce58c91fb91",
+            "sourceColumn": "Sales",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Profit",
+            "dataType": "double",
+            "formatString": "$#,0.00;($#,0.00);$0.00",
+            "lineageTag": "6e44e210-a0d0-46a6-b875-75e728add29e",
+            "sourceColumn": "Profit",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Quantity",
+            "dataType": "int64",
+            "formatString": "#,0",
+            "lineageTag": "d6488a49-721c-402c-a0c2-74127d6ce260",
+            "sourceColumn": "Quantity",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Discount",
+            "dataType": "double",
+            "formatString": "0.0%",
+            "lineageTag": "a1155758-a22f-4a26-aedb-3db9cd762037",
+            "sourceColumn": "Discount",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "aa3474f6-a6f9-4840-8f72-ce5922674049",
+            "sourceColumn": "Year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Year Month",
+            "dataType": "string",
+            "lineageTag": "a2ad9fbd-b0d8-4469-985a-329f6ba0fc2e",
+            "sourceColumn": "Year Month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Discount Band",
+            "dataType": "string",
+            "lineageTag": "e81b92f7-9915-403d-af3e-98179d8fb75d",
+            "sourceColumn": "Discount Band",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "764dd09d-3fb1-439d-bb27-6047d6174faa",
+        "measures": [
+          {
+            "name": "Revenue",
+            "expression": "SUM(Superstore[Sales])",
+            "formatString": "$#,0.00;($#,0.00);$0.00",
+            "lineageTag": "5f12ab9b-4525-4d92-86c0-a4e483fe6f90"
+          },
+          {
+            "name": "Total Profit",
+            "expression": "SUM(Superstore[Profit])",
+            "formatString": "$#,0.00;($#,0.00);$0.00",
+            "lineageTag": "9a525f7f-ff3d-4512-b025-cca054acf0fb"
+          },
+          {
+            "name": "Profit Margin",
+            "expression": "DIVIDE([Total Profit],[Revenue])",
+            "formatString": "0.00%;(0.00%);0.00%",
+            "lineageTag": "4cd050e0-89b4-4437-a5ec-356408483a4f"
+          },
+          {
+            "name": "Orders",
+            "expression": "DISTINCTCOUNT(Superstore[Order ID])",
+            "formatString": "#,0",
+            "lineageTag": "1404ebd9-3f9d-472f-8c9b-43d1138c933e"
+          },
+          {
+            "name": "Customers",
+            "expression": "DISTINCTCOUNT(Superstore[Customer ID])",
+            "formatString": "#,0",
+            "lineageTag": "3b712c19-6f17-4b4f-a08d-6a5693c4570a"
+          },
+          {
+            "name": "Average Discount",
+            "expression": "AVERAGE(Superstore[Discount])",
+            "formatString": "0.00%;(0.00%);0.00%",
+            "lineageTag": "9d495a7a-579a-43d4-b39f-66e5bcf09dd6"
+          },
+          {
+            "name": "Units Sold",
+            "expression": "SUM(Superstore[Quantity])",
+            "formatString": "#,0",
+            "lineageTag": "5e8bb121-5442-4f32-bb4b-a019e889b95c"
+          },
+          {
+            "name": "Order Lines",
+            "expression": "COUNTROWS(Superstore)",
+            "formatString": "#,0",
+            "lineageTag": "a2273955-5d0e-42a1-81ca-b5dbaf743578"
+          },
+          {
+            "name": "Average Order Value",
+            "expression": "DIVIDE([Revenue],[Orders])",
+            "formatString": "$#,0.00;($#,0.00);$0.00",
+            "lineageTag": "c9c05152-6823-40db-b283-e27d2b755cde"
+          },
+          {
+            "name": "High Discount Profit",
+            "expression": "CALCULATE([Total Profit],KEEPFILTERS(Superstore[Discount]>0.20))",
+            "formatString": "$#,0.00;($#,0.00);$0.00",
+            "lineageTag": "9a2cc898-9a34-468d-b9bc-245298ffd624"
+          },
+          {
+            "name": "High Discount Margin",
+            "expression": "DIVIDE([High Discount Profit], CALCULATE([Revenue],KEEPFILTERS(Superstore[Discount]>0.20)))",
+            "formatString": "0.00%;(0.00%);0.00%",
+            "lineageTag": "dc363d12-917c-4a9d-93ef-4ced4a9e21bd"
+          },
+          {
+            "name": "Loss Line Rate",
+            "expression": "DIVIDE(CALCULATE([Order Lines],KEEPFILTERS(Superstore[Profit]<0)),[Order Lines])",
+            "formatString": "0.00%;(0.00%);0.00%",
+            "lineageTag": "f4f4dbb2-e12e-4502-aada-4ab89ce52858"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Superstore",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Web.Contents(\"https://raw.githubusercontent.com/taqiadnan-alt/superstore-retail-analysis/main/Sample_-_Superstore.csv\"), [Delimiter=\",\", Encoding=1252, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Selected = Table.SelectColumns(Headers, {\"Order ID\", \"Order Date\", \"Customer ID\", \"Segment\", \"Region\", \"State\", \"Category\", \"Sub-Category\", \"Sales\", \"Profit\", \"Quantity\", \"Discount\"}),",
+                "    Typed = Table.TransformColumnTypes(Selected, {{\"Order ID\", type text}, {\"Order Date\", type date}, {\"Customer ID\", type text}, {\"Segment\", type text}, {\"Region\", type text}, {\"State\", type text}, {\"Category\", type text}, {\"Sub-Category\", type text}, {\"Sales\", type number}, {\"Profit\", type number}, {\"Quantity\", Int64.Type}, {\"Discount\", type number}}, \"en-US\"),",
+                "    Year = Table.AddColumn(Typed, \"Year\", each Date.Year([Order Date]), Int64.Type),",
+                "    Month = Table.AddColumn(Year, \"Year Month\", each Date.ToText([Order Date], \"yyyy-MM\"), type text),",
+                "    Band = Table.AddColumn(Month, \"Discount Band\", each if [Discount] = null then null else if [Discount] = 0 then \"01 | 0%\" else if [Discount] <= 0.20 then \"02 | >0–20%\" else if [Discount] <= 0.40 then \"03 | >20–40%\" else if [Discount] <= 0.60 then \"04 | >40–60%\" else \"05 | >60%\", type text)",
+                "in",
+                "    Band"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Sample_-_Superstore",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Row ID",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "da2311bf-267b-4b1f-82d9-89330dc7740a",
+            "sourceColumn": "Row ID",
+            "summarizeBy": "count"
+          },
+          {
+            "name": "Order ID",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "f3bf4857-8a6f-493d-8458-a56a2380ff22",
+            "sourceColumn": "Order ID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Order Date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "Long Date",
+            "lineageTag": "4e1fe068-05df-4341-b08f-a861f05d22d2",
+            "sourceColumn": "Order Date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Ship Date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "Long Date",
+            "lineageTag": "91e6232e-c99c-460d-b5fc-4a03ef1ed1d3",
+            "sourceColumn": "Ship Date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Ship Mode",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "1a7a5240-fff3-4102-a8de-32f9ee223595",
+            "sourceColumn": "Ship Mode",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Customer ID",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "b8d168e9-955e-4871-ab2c-9c54c420f59e",
+            "sourceColumn": "Customer ID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Customer Name",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "e5460467-b1c2-44e1-94bd-7d00907d639c",
+            "sourceColumn": "Customer Name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Segment",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "78be28e9-4a24-48d5-8cba-5b893f6fea1c",
+            "sourceColumn": "Segment",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Country",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "b3b729e7-8fd2-42f5-b401-4ba9ba980314",
+            "sourceColumn": "Country",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "City",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "853a3f11-b9a0-4908-b69c-c2f440bbbff5",
+            "sourceColumn": "City",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "State",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "586a0070-6ea6-4984-8aad-2c4dcfcf5837",
+            "sourceColumn": "State",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Postal Code",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "a84d30a4-596c-4899-8fa7-272d487c73af",
+            "sourceColumn": "Postal Code",
+            "summarizeBy": "count"
+          },
+          {
+            "name": "Region",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "4d54f912-5124-437f-a851-2588e85fb596",
+            "sourceColumn": "Region",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Product ID",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "ee8c19dc-42a4-4026-a13d-0b5b0c784477",
+            "sourceColumn": "Product ID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Category",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "b025f2d0-1aad-46c2-9221-ed34b4512f24",
+            "sourceColumn": "Category",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Sub-Category",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "e4cc1f42-731a-4c21-8ebc-0b79f4111f50",
+            "sourceColumn": "Sub-Category",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Product Name",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "b801b7bc-6d46-4e0b-8501-d48b397998cf",
+            "sourceColumn": "Product Name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Sales",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "5969d04d-fe52-4a0d-a7ea-95bb225e03c1",
+            "sourceColumn": "Sales",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Quantity",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "ba777f4b-0fba-41b0-96dd-243a4512a2f0",
+            "sourceColumn": "Quantity",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Discount",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "0c0d32d5-92c6-4883-a1e5-e0d19616d42a",
+            "sourceColumn": "Discount",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Profit",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "1634eb94-6221-4232-bf95-4ae1de92b7b7",
+            "sourceColumn": "Profit",
+            "summarizeBy": "sum"
+          }
+        ],
+        "lineageTag": "0e424f8d-e1e1-4003-9eae-8be86be56ace",
+        "partitions": [
+          {
+            "name": "Sample_-_Superstore",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\Users\\nitin\\Downloads\\Sample_-_Superstore.csv\"),[Delimiter=\",\", Columns=21, Encoding=1252, QuoteStyle=QuoteStyle.None]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"Row ID\", Int64.Type}, {\"Order ID\", type text}, {\"Order Date\", type date}, {\"Ship Date\", type date}, {\"Ship Mode\", type text}, {\"Customer ID\", type text}, {\"Customer Name\", type text}, {\"Segment\", type text}, {\"Country\", type text}, {\"City\", type text}, {\"State\", type text}, {\"Postal Code\", Int64.Type}, {\"Region\", type text}, {\"Product ID\", type text}, {\"Category\", type text}, {\"Sub-Category\", type text}, {\"Product Name\", type text}, {\"Sales\", type number}, {\"Quantity\", Int64.Type}, {\"Discount\", type number}, {\"Profit\", type number}})",
+                "in",
+                "    #\"Changed Type\""
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
